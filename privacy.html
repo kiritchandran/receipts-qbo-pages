@@ -4,27 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receipts privacy policy</title>
-<meta name="description" content="What the Receipts desktop app does with your QuickBooks Online data.">
+<meta name="description" content="What the Receipts app does with your Google (Gmail, Drive) and QuickBooks Online data.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 <p class="small"><a href="index.html">Receipts</a></p>
 <h1>Privacy policy</h1>
-<p class="small">Last updated: 19 December 2026</p>
+<p class="small">Last updated: 20 December 2026</p>
 
-<p>Receipts is a desktop app used privately by one family business. This page says what
-the app does with your information, including the data it can reach in your QuickBooks
-Online company.</p>
+<p>Receipts is a phone and desktop app used privately by one family business. This page
+says what the app does with your information, including the data it can reach in your
+Google account (Gmail and Google Drive) and in your QuickBooks Online company.</p>
 
 <h2>The short version</h2>
 <ul>
 <li>Receipts has no server. Nothing is sent to the developer: no copies of your data, no
 analytics, no crash reports, no advertising.</li>
+<li>Your Google data goes only between your own devices and Google. It is used only to
+keep your receipts and card purchases, never for anything else.</li>
 <li>Your QuickBooks sign-in is kept only in the app's memory while it is open. It is
 never written to disk and is revoked when you sign out.</li>
 <li>Receipts talks to QuickBooks only when you choose to send an expense.</li>
 </ul>
+
+<h2>Google data the app accesses</h2>
+<p>When you sign in with Google, Receipts asks for two permissions:</p>
+<ul>
+<li><strong>Gmail, read only</strong> (<code>gmail.readonly</code>). Receipts searches
+the mailbox only for card purchase alerts from the card companies (Capital One and
+Discover) and for alerts the family forwards from addresses it has chosen to trust. From
+those emails it reads the store, amount, date and card, to list the purchases that need a
+receipt. It never sends, changes or deletes email, and it does not read other messages.</li>
+<li><strong>Google Drive</strong> (<code>drive</code>). Receipts saves receipt files into
+the family's receipts folders (one per year), renames them when you name a receipt, reads
+receipts you add to those folders yourself, and keeps the app's own data file there so the
+family's phones and computers stay in step. It does not open other files in your Drive.</li>
+</ul>
+<p>Receipts' use and transfer of information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+Services User Data Policy</a>, including the Limited Use requirements. Google data is not
+used for advertising, is not sold, is not read by people (except by you, in the app), and
+is not used to train any AI or machine-learning model.</p>
+<p>Google sign-in: on a computer, the Google sign-in is kept in the computer's own
+protected credential store (Windows Credential Manager or the macOS Keychain); on a phone,
+Google's own sign-in service on the phone keeps it. Signing out removes it.</p>
 
 <h2>QuickBooks data the app accesses</h2>
 <p>When you sign in, Receipts asks for the QuickBooks Online Accounting permission
@@ -58,10 +82,13 @@ or machine-learning model.</li>
 
 <h2>Removing access and deleting data</h2>
 <ul>
+<li>Sign out of Google in the app's <strong>Settings</strong>, or remove Receipts at
+<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>,
+at any time. Receipts then stops reading Gmail and Drive.</li>
 <li>Sign out in <strong>Settings &gt; QuickBooks</strong>, or disconnect Receipts in
 your QuickBooks Online company's app settings, at any time.</li>
-<li>To delete the app's data, uninstall it. Expenses you entered stay in QuickBooks
-like any other expense.</li>
+<li>To delete the app's data, uninstall it. Receipt files in your Drive folders and
+expenses you entered in QuickBooks stay where they are, like any other file or expense.</li>
 </ul>
 
 <h2>Changes and contact</h2>
