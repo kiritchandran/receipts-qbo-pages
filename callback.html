@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'sha256-7NGS8q35Lc/JnmjQ/XUWxuDLOUpPwvM60mlzXbZxk2A='">
+<title>Receipts sign-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Finishing sign-in…</h1>
+<p id="msg">Handing the QuickBooks sign-in to the Receipts app on this computer.</p>
+</main>
+<script>
+// Passes Intuit's sign-in reply to the Receipts app listening on this computer.
+// It sends nothing anywhere else and stores nothing.
+(function () {
+  var q = new URLSearchParams(location.search);
+  // Wipe the reply from the address bar and history straight away.
+  history.replaceState(null, "", location.pathname);
+  var ok = {
+    code: /^[A-Za-z0-9._~-]{1,512}$/,
+    state: /^[A-Za-z0-9_-]{1,128}$/,
+    realmId: /^[0-9]{1,32}$/,
+    error: /^[a-z_]{1,64}$/
+  };
+  var out = new URLSearchParams();
+  for (var k in ok) {
+    var v = q.getAll(k);
+    if (v.length > 1 || (v.length === 1 && !ok[k].test(v[0]))) { out = null; break; }
+    if (v.length === 1) out.set(k, v[0]);
+  }
+  if (!out || !out.get("state") || !(out.get("code") || out.get("error"))) {
+    document.getElementById("msg").textContent =
+      "This page only finishes a sign-in started from the Receipts app. Start it again from the app.";
+    return;
+  }
+  location.replace("http://127.0.0.1:8765/callback?" + out.toString());
+})();
+</script>
+</body>
+</html>
